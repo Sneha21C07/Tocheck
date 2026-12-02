@@ -5,7 +5,8 @@ import java.util.List;
 public class UserDTO implements Serializable {
     private String userId;
     private String name;
-    private String email;
+    // BREAKING: email renamed to userEmail!
+    private String userEmail;
     // BREAKING CHANGE FOR THIS COMMIT: department renamed to deptCode
     private String deptCode;
     private String userRole;
@@ -21,8 +22,8 @@ public class UserDTO implements Serializable {
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getUserEmail() { return userEmail; }
+    public void setUserEmail(String userEmail) { this.userEmail = userEmail; }
 
     public String getDeptCode() { return deptCode; }
     public void setDeptCode(String deptCode) { this.deptCode = deptCode; }
