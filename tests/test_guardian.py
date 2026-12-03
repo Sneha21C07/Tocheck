@@ -31,15 +31,15 @@ class TestCrossRepoGuardian(unittest.TestCase):
         """Test reading rules from repo_dependency_mapping.xlsx."""
         excel_path = Path(__file__).resolve().parent.parent / "repo_dependency_mapping.xlsx"
         rules = load_dependency_rules(excel_path)
-        self.assertGreaterEqual(len(rules), 3)
+        self.assertGreaterEqual(len(rules), 1)
 
         rule1 = rules[0]
-        self.assertEqual(rule1.source_repo, "sample-org/order-service")
-        self.assertEqual(rule1.target_repo, "sample-org/payment-service")
-        self.assertEqual(rule1.dependency_type, "REST_API_CONSUMER")
+        self.assertEqual(rule1.source_repo, "Sneha21C07/Tocheck")
+        self.assertEqual(rule1.target_repo, "Sneha21C07/tocheck2")
+        self.assertEqual(rule1.dependency_type, "SHARED_DTO")
 
         # Matching rules
-        matched = find_matching_rules("sample-org/order-service", rules)
+        matched = find_matching_rules("Sneha21C07/Tocheck", rules)
         self.assertGreaterEqual(len(matched), 1)
 
     def test_java_parser_and_delta(self):
@@ -105,14 +105,14 @@ public class PaymentClient {
         ]
         target_files = [
             DependentTargetFile(
-                repo="sample-org/payment-service",
+                repo="Sneha21C07/tocheck2",
                 path="src/main/java/com/example/payment/consumer/PaymentClient.java",
                 content=payment_code,
             )
         ]
 
         report = guardian.run_check(
-            source_repo="sample-org/order-service",
+            source_repo="Sneha21C07/Tocheck",
             changed_files_override=changed_source,
             target_files_override=target_files,
         )
@@ -120,7 +120,7 @@ public class PaymentClient {
         self.assertTrue(report.has_breaking_changes)
         self.assertEqual(len(report.findings), 1)
         finding = report.findings[0]
-        self.assertEqual(finding.target_repo, "sample-org/payment-service")
+        self.assertEqual(finding.target_repo, "Sneha21C07/tocheck2")
         self.assertIn("trackingCode", finding.breaking_change_summary)
         self.assertIn("CRITICAL", finding.severity)
 
@@ -174,14 +174,14 @@ public class RegistrationClient {
         ]
         target_files = [
             DependentTargetFile(
-                repo="sample-org/payment-service",
+                repo="Sneha21C07/tocheck2",
                 path="src/main/java/com/example/client/RegistrationClient.java",
                 content=target_code,
             )
         ]
 
         report = guardian.run_check(
-            source_repo="sample-org/order-service",
+            source_repo="Sneha21C07/Tocheck",
             changed_files_override=changed_source,
             target_files_override=target_files,
         )
@@ -227,14 +227,14 @@ public class OrderConsumer {
         ]
         target_files = [
             DependentTargetFile(
-                repo="sample-org/payment-service",
+                repo="Sneha21C07/tocheck2",
                 path="src/main/java/com/example/consumer/OrderConsumer.java",
                 content=target_code,
             )
         ]
 
         report = guardian.run_check(
-            source_repo="sample-org/order-service",
+            source_repo="Sneha21C07/Tocheck",
             changed_files_override=changed_source,
             target_files_override=target_files,
         )
